@@ -1,0 +1,56 @@
+{
+  "name": "BookOrbit",
+  "min_tipi_version": "4.5.0",
+  "available": true,
+  "port": 3000,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "bookorbit",
+  "description": "Self-hosted library management and reading platform for ebooks, PDFs, audiobooks, and comics.",
+  "tipi_version": 1,
+  "version": "2.6.0",
+  "categories": [
+    "books",
+    "media"
+  ],
+  "short_desc": "Biblioteca digital auto-hospedada para ebooks, PDFs, audiobooks e quadrinhos.",
+  "author": "BookOrbit",
+  "source": "https://github.com/bookorbit/bookorbit",
+  "website": "https://bookorbit.app",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "URL do BookOrbit",
+      "required": true,
+      "env_variable": "APP_URL",
+      "default": "http://SEU_IP:3000"
+    },
+    {
+      "type": "password",
+      "label": "Senha do PostgreSQL",
+      "required": true,
+      "env_variable": "POSTGRES_PASSWORD",
+      "default": ""
+    },
+    {
+      "type": "password",
+      "label": "JWT Secret",
+      "required": true,
+      "env_variable": "JWT_SECRET",
+      "default": ""
+    },
+    {
+      "type": "password",
+      "label": "Token inicial de configuração",
+      "required": true,
+      "env_variable": "SETUP_BOOTSTRAP_TOKEN",
+      "default": ""
+    }
+  ],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1796662800000,
+  "updated_at": 1796662800000
+}
