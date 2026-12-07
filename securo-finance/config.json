@@ -1,0 +1,46 @@
+{
+  "name": "Securo Finance",
+  "id": "securo-finance",
+  "available": true,
+  "short_desc": "Self-hosted personal finance manager with a privacy-first approach.",
+  "author": "Securo Finance community package",
+  "port": 8080,
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "description": "Securo Finance with frontend, backend, PostgreSQL/pgvector, Redis, migrations and Celery workers. Community adaptation for Runtipi.",
+  "tipi_version": 1,
+  "version": "0.24.0",
+  "source": "https://github.com/securo-finance/securo",
+  "website": "https://github.com/securo-finance/securo",
+  "exposable": true,
+  "force_expose": false,
+  "dynamic_config": true,
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "PostgreSQL password",
+      "hint": "Generated automatically. Keep this value for backups and recovery.",
+      "required": true,
+      "env_variable": "SECURO_DB_PASSWORD",
+      "min": 48,
+      "encoding": "hex"
+    },
+    {
+      "type": "random",
+      "label": "Securo secret key",
+      "hint": "A new key for this Runtipi installation. Rotating it later may invalidate sessions.",
+      "required": true,
+      "env_variable": "SECURO_SECRET_KEY",
+      "min": 64,
+      "encoding": "hex"
+    }
+  ],
+  "created_at": 1796601600000,
+  "updated_at": 1796601600000
+}
