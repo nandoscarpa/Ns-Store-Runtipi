@@ -1,0 +1,53 @@
+services:
+  ytzero:
+    image: ghcr.io/pelski/ytzero:latest
+    container_name: ytzero
+    restart: unless-stopped
+    working_dir: /app
+    entrypoint: /usr/local/bin/docker-entrypoint.sh
+    command: ./scripts/provision-ytdlp.sh bun src/index.ts
+    environment:
+      IDLE_TIMEOUT_SECONDS: "120"
+      REFRESH_INTERVAL_MINUTES: "5"
+      FULL_SYNC_INTERVAL_MINUTES: "15"
+      VIDEO_MAINTENANCE_MAX_AGE_DAYS: "90"
+      DB_PATH: /data/db/ytzero.db
+      IMG_CACHE_DIR: /data/imgcache
+      PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bun-node-fallback-bin
+      BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0"
+      BUN_INSTALL_BIN: /usr/local/bin
+      PORT: "3001"
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      IMG_CACHE_TTL_DAYS: "7"
+      DOWNLOADS_DIR: /data/downloads
+      DENO_DIR: /data/deno-cache
+      DOWNLOAD_COOKIES_DIR: /data/download-cookies
+      YTDLP_BGUTIL_PLUGIN_DIR: /opt/ytzero/yt-dlp-plugins
+      YTDLP_BGUTIL_SERVER_HOME: /opt/ytzero/bgutil/server
+      RESTORE_SESSION_DIR: /data/restore-sessions
+      AVATAR_DIR: /data/avatars
+      LOG_PATH: /data/logs/ytzero.log
+      YTDLP_PATH: /data/bin/yt-dlp
+      YTDLP_PROVISION_MARKER: /data/bin/.yt-dlp-channel-reconciliation-pending
+      YTDLP_AUTO_UPDATE: "1"
+      UI_DIST: ./public
+      YTZERO_VERSION: "2026.08.36"
+      YTZERO_COMMIT: b52470a5cb73d6f8b0feb0814dcab2766aef6e85
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${RUNTIPI_MEDIA_DIR}/ytzero:/data/downloads
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "bun -e 'const r = await fetch(`http://127.0.0.1:${process.env.PORT ?? 3001}/api/health`); process.exit(r.ok ? 0 : 1)'"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    x-runtipi:
+      is_main: true
+      internal_port: 3001
+
+x-runtipi:
+  schema_version: 2

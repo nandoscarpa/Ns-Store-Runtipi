@@ -1,0 +1,24 @@
+{
+  "name": "YT Zero",
+  "id": "ytzero",
+  "available": true,
+  "short_desc": "Seu feed pessoal do YouTube, sem recomendações algorítmicas.",
+  "author": "Ns-Store-Runtipi",
+  "port": 3001,
+  "categories": [
+    "media",
+    "utilities"
+  ],
+  "description": "YT Zero é uma caixa de entrada pessoal para acompanhar os canais do YouTube que você escolheu. Dados e cache persistem em /data; downloads são armazenados no diretório de mídia do Runtipi.",
+  "tipi_version": 1,
+  "version": "2026.08.36",
+  "source": "https://github.com/Pelski/ytzero",
+  "website": "https://github.com/Pelski/ytzero",
+  "exposable": true,
+  "force_expose": false,
+  "dynamic_config": true,
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ]
+}
